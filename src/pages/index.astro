@@ -116,6 +116,11 @@ const lab = [
       <ul class="chips" data-stagger="60">
         {['Free-diving', 'Fitness', 'Photography', 'Travel · 25+ countries'].map((c) => <li data-reveal>{c}</li>)}
       </ul>
+      <a class="kit" href="/media-kit" data-reveal style="--d:240ms">
+        <span class="kit-tag">Creator</span>
+        <span>I also make travel & lifestyle content as {SITE.handle}. <strong>See my media kit</strong></span>
+        <span class="kit-go" aria-hidden="true">→</span>
+      </a>
     </div>
   </section>
 </Base>
@@ -208,4 +213,12 @@ const lab = [
   .chips li { padding: 0.55rem 1rem; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow-sm); font-weight: 500; font-size: 0.9375rem;
     transition: transform 0.3s var(--ease-out), background-color 0.2s, color 0.2s; }
   .chips li:hover { transform: translateY(-2px) rotate(-2deg); background: var(--accent); color: #fff; }
+  .kit { display: flex; align-items: center; gap: 0.85rem; max-width: 36rem; margin-top: 1.75rem; padding: 0.9rem 1.1rem 0.9rem 0.9rem;
+    border-radius: var(--radius-sm); background: var(--surface); box-shadow: var(--shadow-sm); color: var(--ink-2); text-decoration: none; font-size: 0.9375rem; line-height: 1.45;
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out); }
+  .kit strong { color: var(--accent); }
+  .kit:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .kit-tag { flex: none; padding: 0.3rem 0.6rem; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .kit-go { margin-left: auto; color: var(--accent); transition: transform 0.4s var(--ease-out); }
+  .kit:hover .kit-go { transform: translateX(4px); }
 </style>

@@ -13,6 +13,10 @@ import { SITE } from '../site.config';
     {featured && <div class="fade-up" style="--base:120ms"><FeaturedCard resource={featured} /></div>}
     <div class="fade-up" style="--base:240ms"><ResourceGrid /></div>
     <div data-reveal><EmailSignup /></div>
+    <a class="kit-link" href="/media-kit" data-reveal>
+      <span>Brands & collaborations</span>
+      <strong>View my creator media kit <span aria-hidden="true">→</span></strong>
+    </a>
     <a class="work-link" href="/" data-reveal>
       <span>I’m also a product designer</span>
       <strong>See my design work <span aria-hidden="true">→</span></strong>
@@ -22,6 +26,16 @@ import { SITE } from '../site.config';
 
 <style>
   .links { padding-top: 0.5rem; }
+  .kit-link {
+    display: flex; flex-direction: column; gap: 0.2rem;
+    margin-top: 2.5rem; padding: 1.25rem 1.4rem;
+    border-radius: var(--radius); background: var(--accent); color: #fff; text-decoration: none;
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+  }
+  .kit-link span { font-size: 0.875rem; color: #c9d2f5; }
+  .kit-link strong { font-size: 1.125rem; }
+  .kit-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .kit-link + .work-link { margin-top: 0.75rem; }
   .work-link {
     display: flex; flex-direction: column; gap: 0.2rem;
     margin-top: 2.5rem; padding: 1.25rem 1.4rem;

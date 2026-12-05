@@ -1,0 +1,483 @@
+---
+import Base from '../layouts/Base.astro';
+import { KIT, REELS } from '../data/mediakit';
+import { SITE } from '../site.config';
+
+const tiktok = SITE.socials.find((s) => s.icon === 'tiktok')?.url;
+const naShare = KIT.countries.filter((c) => c.code === 'CA' || c.code === 'US').reduce((s, c) => s + c.pct, 0);
+const cnShare = KIT.countries.find((c) => c.code === 'CN')?.pct ?? 0;
+const nfs = REELS.map((r) => r.nonFollowers);
+const nfLow = Math.min(...nfs);
+const nfHigh = Math.max(...nfs);
+const topViews = Math.max(...REELS.map((r) => r.views ?? 0));
+
+const pct = (n: number) => `${n.toFixed(1)}%`;
+const max = (list: readonly { pct: number }[]) => Math.max(...list.map((x) => x.pct));
+const coreAge = KIT.ages.filter((a) => a.name === '25–34' || a.name === '35–44').reduce((s, a) => s + a.pct, 0);
+const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(`Collaboration with ${KIT.handle}`)}`;
+const statLabels = ['likes', 'comments', 'shares', 'saves'] as const;
+const groups = [
+  { id: 'countries', title: 'Top countries', list: KIT.countries },
+  { id: 'cities', title: 'Top cities', list: KIT.cities },
+  { id: 'age', title: 'Age & gender', list: KIT.ages },
+  { id: 'languages', title: 'Audience languages', list: KIT.audienceLanguages },
+];
+---
+<Base
+  title="Creator media kit"
+  description={`${KIT.handle} media kit: ${KIT.summary} Audience, reach and collaboration options.`}
+  backLink={false}
+>
+  <!-- Hero -->
+  <section class="hero wrap-wide" aria-labelledby="kit-title">
+    <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
+    <div class="hero-text">
+      <p class="eyebrow fade-up" style="--base:80ms">Creator media kit · {KIT.year}</p>
+      <h1 id="kit-title" class="words">
+        <span class="w" style="--i:0;--base:150ms"><span>Tian</span></span>
+      </h1>
+      <p class="handle fade-up" style="--base:350ms">
+        <a href={KIT.instagram} target="_blank" rel="noopener" class="link">{KIT.handle}<span class="sr-only"> on Instagram (opens in new tab)</span></a>
+      </p>
+      <ul class="niches fade-up" style="--base:450ms" aria-label="Content categories">
+        {KIT.niches.map((n) => <li>{n}</li>)}
+      </ul>
+      <div class="lede fade-up" style="--base:550ms">
+        <p class="summary">{KIT.summary}</p>
+        <p>{KIT.about}</p>
+      </div>
+      <dl class="facts fade-up" style="--base:650ms">
+        <div><dt>Based in</dt><dd>{KIT.base}</dd></div>
+        <div><dt>Languages</dt><dd>{KIT.languages.join(' & ')}</dd></div>
+      </dl>
+      <ul class="hero-links fade-up" style="--base:700ms" aria-label="Find me">
+        <li><a href={KIT.instagram} target="_blank" rel="noopener">Instagram {KIT.handle}<span class="sr-only"> (opens in new tab)</span></a></li>
+        {tiktok && <li><a href={tiktok} target="_blank" rel="noopener">TikTok<span class="sr-only"> (opens in new tab)</span></a></li>}
+        <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+      </ul>
+      <div class="ctas fade-up" style="--base:750ms">
+        <a class="btn" href={mail}>Work with me <span class="arrow" aria-hidden="true">→</span></a>
+        <button type="button" class="btn btn--ghost" data-print>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>
+          Save as PDF
+        </button>
+      </div>
+    </div>
+
+    <figure class="portrait" data-reveal="scale">
+      <img src={SITE.photo} alt={`Portrait of ${SITE.name}`} width="1200" height="1600" />
+      <p class="badge badge--a"><strong>{Math.round(KIT.reach[0].value / 1000)}K</strong><span>views in 30 days</span></p>
+      <p class="badge badge--b"><strong>{Math.round(topViews / 1000)}K</strong><span>views on my top recent reel</span></p>
+    </figure>
+  </section>
+
+  <!-- Reach -->
+  <section class="block wrap-wide" aria-labelledby="reach-title">
+    <header class="head">
+      <div>
+        <p class="eyebrow" data-reveal>Audience & reach</p>
+        <h2 id="reach-title" data-reveal style="--d:80ms">The numbers</h2>
+      </div>
+      <p class="period" data-reveal style="--d:160ms">Instagram · {KIT.period}</p>
+    </header>
+    <ul class="stats" data-stagger="70">
+      {KIT.reach.map((s, i) => (
+        <li data-reveal class:list={{ lead: i === 0 }}>
+          <span class="stat-num">{'prefix' in s && s.prefix}<span data-count={s.value}>{s.value.toLocaleString('en-US')}</span></span>
+          <span class="stat-label">{s.label}</span>
+          <span class="stat-note">{s.note}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="eng" data-reveal>
+      <div class="eng-head">
+        <p class="eng-title">Reel engagement</p>
+        <p class="eng-note">{KIT.engagement.reels} reels · {KIT.engagement.period}</p>
+      </div>
+      <dl class="eng-grid">
+        {KIT.engagement.items.map((e) => <div><dt>{e.label}</dt><dd>{e.value}</dd></div>)}
+      </dl>
+      <p class="eng-callout"><span aria-hidden="true">✦</span> More saves than likes: people keep my reels to come back to.</p>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="block wrap-wide" aria-labelledby="why-title">
+    <div class="why" data-reveal>
+      <div class="why-text">
+        <p class="eyebrow">Why my audience</p>
+        <h2 id="why-title">Travellers from two continents, in one feed.</h2>
+        <p>
+          My viewers are mostly 25 to 44, with the time and budget to travel, eat out and try new things. They come from
+          North America and Asia, and I create in English and Chinese, so one piece of content can speak to both
+          markets at once.
+        </p>
+      </div>
+      <ul class="why-points" data-stagger="100">
+        <li data-reveal>
+          <strong>{Math.round(nfLow)}–{Math.round(nfHigh)}% new eyes</strong>
+          <span>Share of viewers who didn’t follow me yet, across my recent reels. Your brand reaches people who haven’t seen it.</span>
+        </li>
+        <li data-reveal>
+          <strong>{pct(coreAge)} aged 25–44</strong>
+          <span>Working professionals with the budget to travel, dine out and book experiences.</span>
+        </li>
+        <li data-reveal>
+          <strong>{pct(naShare)} North America · {pct(cnShare)} China</strong>
+          <span>Toronto is my #1 city, then Bangkok, Seoul, Shanghai and Hong Kong.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Demographics -->
+  <section class="block wrap-wide" aria-labelledby="aud-title">
+    <header class="head">
+      <div>
+        <p class="eyebrow" data-reveal>Audience demographics</p>
+        <h2 id="aud-title" data-reveal style="--d:80ms">Who’s watching</h2>
+      </div>
+      <p class="sub" data-reveal style="--d:160ms">An international audience across North America and Asia, mostly 25 to 44 and English-speaking.</p>
+    </header>
+
+    <div class="aud">
+      {groups.map((g, gi) => (
+        <article class="card" data-reveal style={`--d:${(gi % 2) * 90}ms`}>
+          <h3>{g.title}</h3>
+          {g.id === 'age' && (
+            <>
+              <div class="split" aria-hidden="true" style={`--w:${KIT.gender.women}`}>
+                <span class="split-w"></span><span class="split-m"></span>
+              </div>
+              <dl class="split-legend">
+                <div><dt><span class="sw sw-w" aria-hidden="true"></span>Women</dt><dd>{pct(KIT.gender.women)}</dd></div>
+                <div><dt><span class="sw sw-m" aria-hidden="true"></span>Men</dt><dd>{pct(KIT.gender.men)}</dd></div>
+              </dl>
+            </>
+          )}
+          <ul class="bars">
+            {g.list.map((r, i) => (
+              <li style={`--v:${(r.pct / max(g.list)).toFixed(3)};--i:${i}`} class:list={{ hot: g.id === 'age' && (r.name === '25–34' || r.name === '35–44') }}>
+                <span class="bar-name">{'code' in r && <span class="code" aria-hidden="true">{r.code}</span>}{r.name}</span>
+                <span class="bar-val">{pct(r.pct)}</span>
+                <span class="track" aria-hidden="true"><span class="fill"></span></span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Reels -->
+  <section class="block wrap-wide" aria-labelledby="hl-title">
+    <header class="head">
+      <div>
+        <p class="eyebrow" data-reveal>Recent content performance</p>
+        <h2 id="hl-title" data-reveal style="--d:80ms">Reaching beyond my followers</h2>
+      </div>
+      <p class="sub" data-reveal style="--d:160ms">Most people who watch my reels don’t follow me yet. Your brand reaches new audiences, not just the same ones.</p>
+    </header>
+    <ul class="reels" data-stagger="100">
+      {REELS.map((r) => {
+        const Tag = r.url ? 'a' : 'div';
+        const meta = [
+          r.viewers && `${r.viewers.toLocaleString('en-US')} viewers`,
+          r.watch && `${r.watch} avg. watch`,
+          r.follows && `+${r.follows} follows`,
+          r.profileVisits && `${r.profileVisits} profile visits`,
+        ].filter(Boolean);
+        return (
+          <li data-reveal>
+            <Tag class="reel" {...(r.url ? { href: r.url, target: '_blank', rel: 'noopener' } : {})}>
+              <span class="reel-media">
+                {r.cover
+                  ? <img src={r.cover} alt="" width="444" height="600" loading="lazy" />
+                  : <span class="reel-ph" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></span>}
+              </span>
+              <span class="reel-body">
+                <span class="reel-kind">{r.kind}{r.partner && ` · with ${r.partner}`}</span>
+                <span class="reel-title">{r.title}</span>
+                {r.views != null && (
+                  <span class="reel-views"><strong data-count={r.views}>{r.views.toLocaleString('en-US')}</strong> views</span>
+                )}
+                <span class="nf" style={`--v:${r.nonFollowers / 100}`}>
+                  <span class="nf-row"><span>Non-followers</span><strong>{pct(r.nonFollowers)}</strong></span>
+                  <span class="track" aria-hidden="true"><span class="fill"></span></span>
+                </span>
+                <span class="reel-stats">
+                  {statLabels.map((k) => (
+                    <span><strong>{r[k].toLocaleString('en-US')}</strong>{k}</span>
+                  ))}
+                </span>
+                {meta.length > 0 && <span class="reel-meta">{meta.join(' · ')}</span>}
+                {r.url && <span class="sr-only">(opens in new tab)</span>}
+              </span>
+            </Tag>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+  <!-- Services -->
+  <section class="block wrap-wide" aria-labelledby="svc-title">
+    <header class="head">
+      <div>
+        <p class="eyebrow" data-reveal>Content & creative services</p>
+        <h2 id="svc-title" data-reveal style="--d:80ms">What I create</h2>
+      </div>
+    </header>
+    <ol class="svc" data-stagger="100">
+      {KIT.services.map((s, i) => (
+        <li data-reveal>
+          <span class="svc-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{s.title}</h3>
+          <ul>{s.items.map((it) => <li>{it}</li>)}</ul>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- Collaborate -->
+  <section class="block wrap-wide" aria-labelledby="collab-title">
+    <div class="collab" data-reveal>
+      <div class="collab-text">
+        <p class="eyebrow eyebrow--light">Collaborations</p>
+        <h2 id="collab-title">Let’s create something together.</h2>
+        <p class="collab-sub">Available for UGC production, content collaborations and selected brand partnerships.</p>
+        <ul class="partners" aria-label="Open to working with">
+          {KIT.partners.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+      <div class="collab-cta">
+        <a class="btn btn--light" href={mail}>Email {SITE.email} <span class="arrow" aria-hidden="true">→</span></a>
+        <button type="button" class="copy" data-copy={SITE.email} aria-label="Copy email address">
+          <span data-copy-label aria-live="polite">Copy email</span>
+        </button>
+        <a class="btn btn--outline" href={KIT.instagram} target="_blank" rel="noopener">Instagram {KIT.handle} <span aria-hidden="true">↗</span></a>
+        <p class="based">Based in {KIT.base} · {KIT.languages.join(' & ')}</p>
+      </div>
+    </div>
+    <p class="fine" data-reveal>
+      Account-wide figures and demographics come from the Instagram Professional Dashboard ({KIT.period}); reel
+      engagement and top cities from Instagram Edits ({KIT.engagement.period}). Reel cards show selected reels, not
+      account-wide averages.
+    </p>
+  </section>
+</Base>
+
+<script>
+  // Before printing, show every section in its finished state (counters at their final value).
+  function settle() {
+    document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => el.classList.add('is-in'));
+    document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+      const d = Number(el.dataset.decimals) || 0;
+      el.textContent = Number(el.dataset.count).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+    });
+  }
+  window.addEventListener('beforeprint', settle);
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLButtonElement>('[data-print]').forEach((b) => {
+      b.onclick = () => { settle(); window.print(); };
+    });
+  });
+</script>
+
+<style>
+  /* Hero */
+  .hero { position: relative; display: grid; gap: clamp(2.5rem, 6vw, 5rem); align-items: center;
+    padding-top: clamp(2.5rem, 8vw, 6rem); padding-bottom: clamp(2rem, 6vw, 4rem); }
+  @media (min-width: 56rem) { .hero { grid-template-columns: 1.15fr 0.85fr; } }
+  .bg { position: absolute; top: -6rem; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1; overflow: hidden; pointer-events: none;
+    background-image: radial-gradient(rgb(26 26 26 / 0.09) 1px, transparent 1px); background-size: 22px 22px;
+    mask-image: radial-gradient(60% 70% at 70% 40%, #000 0%, transparent 80%); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.5; animation: drift 18s var(--ease-in-out) infinite alternate; }
+  .b1 { width: 32rem; height: 32rem; right: -4rem; top: 2rem; background: #b9c4f2; }
+  .b2 { width: 20rem; height: 20rem; right: 22rem; top: 18rem; background: #f6dcc8; animation-duration: 24s; animation-direction: alternate-reverse; }
+  @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-4rem, 3rem) scale(1.12); } }
+
+  h1 { font-size: clamp(4.5rem, 15vw, 10rem); letter-spacing: -0.06em; line-height: 0.92; margin-top: 1rem; }
+  .handle { margin-top: 0.5rem; font-size: clamp(1.5rem, 3.6vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; color: var(--accent); }
+  .niches { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+  .niches li { padding: 0.45rem 0.95rem; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow-sm); font-weight: 600; font-size: 0.875rem; }
+  .lede { max-width: 38rem; margin-top: 1.75rem; color: var(--ink-2); }
+  .lede p + p { margin-top: 0.8rem; }
+  .summary { font-size: clamp(1.125rem, 1.7vw, 1.3rem); line-height: 1.5; color: var(--ink); font-weight: 500; }
+  .facts { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 1.75rem 0 0; }
+  .facts dt { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+  .facts dd { margin: 0.15rem 0 0; font-weight: 600; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+  .hero-links { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+  .hero-links a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 0.9rem; border-radius: 999px;
+    box-shadow: inset 0 0 0 1.5px var(--line-strong); font-size: 0.875rem; font-weight: 500; color: var(--ink-2); text-decoration: none;
+    transition: color 0.2s, box-shadow 0.2s, background-color 0.2s; }
+  .hero-links a:hover { color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); background: var(--surface); }
+
+  .portrait { position: relative; margin: 0; justify-self: center; width: min(100%, 26rem); }
+  .portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: calc(var(--radius) + 8px); box-shadow: var(--shadow-lg); }
+  .badge { position: absolute; display: flex; flex-direction: column; padding: 0.8rem 1.1rem; border-radius: var(--radius-sm);
+    background: var(--surface); box-shadow: var(--shadow-lg); animation: bob 6s var(--ease-in-out) infinite alternate; }
+  .badge strong { font-size: 1.75rem; letter-spacing: -0.04em; line-height: 1; color: var(--accent); }
+  .badge span { font-size: 0.8125rem; color: var(--ink-2); max-width: 11rem; line-height: 1.35; margin-top: 0.25rem; }
+  .badge--a { left: -1.25rem; top: 12%; }
+  .badge--b { right: -1rem; bottom: 10%; animation-delay: -3s; }
+  @media (max-width: 30rem) { .badge--a { left: -0.5rem; } .badge--b { right: -0.5rem; } }
+  @keyframes bob { from { transform: translateY(-6px); } to { transform: translateY(6px); } }
+  @media (prefers-reduced-motion: reduce) { .badge, .blob { animation: none; } }
+
+
+  /* Why */
+  .why { display: grid; gap: 2rem; padding: clamp(1.75rem, 4vw, 3rem); border-radius: calc(var(--radius) + 8px); background: var(--accent-tint); }
+  @media (min-width: 56rem) { .why { grid-template-columns: 1fr 1fr; align-items: center; } }
+  .why h2 { font-size: clamp(2rem, 4.2vw, 3.25rem); letter-spacing: -0.045em; margin-top: 0.6rem; max-width: 15ch; }
+  .why-text p:last-child { margin-top: 1.1rem; color: var(--ink-2); max-width: 34rem; }
+  .why-points { display: grid; gap: 0.75rem; list-style: none; margin: 0; padding: 0; }
+  .why-points li { display: flex; flex-direction: column; gap: 0.2rem; padding: 1.1rem 1.25rem; border-radius: var(--radius-sm); background: var(--surface); box-shadow: var(--shadow-sm);
+    transition: transform 0.4s var(--ease-out); }
+  .why-points li:hover { transform: translateX(4px); }
+  .why-points strong { color: var(--accent); font-size: 1.125rem; letter-spacing: -0.02em; }
+  .why-points span { color: var(--ink-2); font-size: 0.9375rem; line-height: 1.5; }
+
+  /* Section shell */
+  .block { padding-top: clamp(4.5rem, 10vw, 7.5rem); }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(1.75rem, 4vw, 2.75rem); }
+  .head h2 { font-size: clamp(2.25rem, 5.5vw, 4rem); letter-spacing: -0.045em; margin-top: 0.6rem; }
+  .sub { max-width: 28rem; color: var(--ink-2); }
+  .period { font-size: 0.875rem; font-weight: 500; color: var(--ink-3); padding: 0.4rem 0.9rem; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--line); }
+
+  /* Stats */
+  .stats { display: grid; gap: 1rem; list-style: none; margin: 0; padding: 0; grid-template-columns: 1fr 1fr; }
+  @media (min-width: 52rem) { .stats { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 26rem) { .stats { gap: 0.6rem; } .stats li { padding: 1.1rem; } }
+  .stats li { display: flex; flex-direction: column; padding: 1.5rem; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-sm);
+    transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out); }
+  .stats li:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .stats .lead { background: var(--accent); color: #fff; }
+  .stat-num { font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .stat-label { margin-top: 0.75rem; font-weight: 600; }
+  .stat-note { font-size: 0.875rem; color: var(--ink-3); }
+  .lead .stat-note { color: #c9d2f5; }
+
+  .eng { display: grid; gap: 1rem 2rem; align-items: center; margin-top: 1rem; padding: 1.5rem; border-radius: var(--radius); background: var(--ink); color: #fff; }
+  @media (min-width: 52rem) { .eng { grid-template-columns: auto 1fr; } .eng-callout { grid-column: 1 / -1; } }
+  .eng-title { font-weight: 700; font-size: 1.125rem; }
+  .eng-note { font-size: 0.875rem; color: #a8a8a8; }
+  .eng-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 0; }
+  .eng-grid div { padding: 0.75rem 0.5rem; border-radius: var(--radius-sm); background: rgb(255 255 255 / 0.07); text-align: center; }
+  .eng-grid div:first-child { background: var(--accent); }
+  .eng-grid dt { font-size: 0.8125rem; color: #c9c9c9; }
+  .eng-grid div:first-child dt { color: #dfe4f7; }
+  .eng-grid dd { margin: 0.1rem 0 0; font-size: clamp(1.375rem, 3vw, 1.875rem); font-weight: 700; letter-spacing: -0.03em; }
+  .eng-callout { font-size: 0.9375rem; color: #dcdcdc; }
+  .eng-callout span { color: #aab6ec; margin-right: 0.3rem; }
+
+  /* Demographics */
+  .aud { display: grid; gap: 1rem; }
+  @media (min-width: 46rem) { .aud { grid-template-columns: 1fr 1fr; } }
+  .card { padding: 1.5rem; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-sm); }
+  .card h3 { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+  .bars { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 0.9rem; }
+  .bars li { display: grid; grid-template-columns: 1fr auto; row-gap: 0.4rem; }
+  .bar-name { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 500; }
+  .code { display: inline-grid; place-items: center; min-width: 1.9rem; height: 1.35rem; padding: 0 0.3rem; border-radius: 6px; background: var(--accent-tint); color: var(--accent); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.04em; }
+  .bar-val { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .track { grid-column: 1 / -1; display: block; height: 8px; border-radius: 999px; background: var(--bg); overflow: hidden; }
+  .fill { display: block; height: 100%; border-radius: inherit; background: #8b9bd6; transform-origin: 0 50%; transform: scaleX(var(--v));
+    transition: transform 1.2s var(--ease-out) calc(var(--i, 0) * 90ms + 200ms); }
+  .bars li:first-child .fill, .bars li.hot .fill, .nf .fill { background: var(--accent); }
+  .card:has(.hot) li:first-child:not(.hot) .fill { background: #8b9bd6; }
+  @media (scripting: enabled) { [data-reveal]:not(.is-in) .fill { transform: scaleX(0); } }
+
+  .split { display: flex; height: 2.5rem; margin-top: 1.1rem; border-radius: var(--radius-sm); overflow: hidden; gap: 4px; }
+  .split span { display: block; height: 100%; border-radius: 8px; transition: flex-grow 1.2s var(--ease-out) 0.25s; }
+  .split-w { flex: var(--w) 1 0; background: var(--accent); }
+  .split-m { flex: calc(100 - var(--w)) 1 0; background: #8b9bd6; }
+  @media (scripting: enabled) { .card:not(.is-in) .split span { flex-grow: 50; } }
+  .split-legend { display: flex; justify-content: space-between; margin: 0.6rem 0 0; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+  .split-legend div { display: flex; align-items: baseline; gap: 0.5rem; }
+  .split-legend dt { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--ink-2); font-weight: 500; }
+  .split-legend dd { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.03em; }
+  .sw { width: 0.7rem; height: 0.7rem; border-radius: 3px; }
+  .sw-w { background: var(--accent); }
+  .sw-m { background: #8b9bd6; }
+
+  /* Reels */
+  .reels { display: grid; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  @media (min-width: 56rem) { .reels { grid-template-columns: 1fr 1fr; } }
+  .reels > li { display: flex; }
+  .reel { display: grid; grid-template-columns: minmax(6.5rem, 9.5rem) 1fr; gap: 1.25rem; align-items: start; width: 100%; padding: 1rem;
+    border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-sm); color: var(--ink); text-decoration: none;
+    transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out); }
+  a.reel:hover, .reel:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .reel-media { display: block; overflow: hidden; aspect-ratio: 3 / 4; border-radius: var(--radius-sm); background: var(--accent-tint); }
+  .reel-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease-out); }
+  .reel:hover .reel-media img { transform: scale(1.05); }
+  .reel-ph { display: grid; place-items: center; height: 100%; color: var(--accent); }
+  .reel-body { display: flex; flex-direction: column; min-width: 0; padding-top: 0.25rem; }
+  .reel-kind { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .reel-title { margin-top: 0.3rem; font-size: clamp(1.125rem, 2vw, 1.3rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
+  .reel-views { margin-top: 0.6rem; color: var(--ink-3); font-size: 0.9375rem; }
+  .reel-views strong { font-size: 1.75rem; letter-spacing: -0.04em; color: var(--ink); margin-right: 0.25rem; font-variant-numeric: tabular-nums; }
+  .nf { display: grid; gap: 0.35rem; margin-top: 0.75rem; }
+  .nf-row { display: flex; justify-content: space-between; font-size: 0.875rem; color: var(--ink-2); }
+  .nf-row strong { color: var(--accent); }
+  .reel-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem; margin-top: 0.85rem; }
+  .reel-stats span { display: flex; flex-direction: column; align-items: center; padding: 0.45rem 0.25rem; border-radius: 10px; background: var(--bg);
+    font-size: 0.6875rem; color: var(--ink-3); text-transform: capitalize; }
+  .reel-stats strong { font-size: 1rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .reel-meta { margin-top: 0.7rem; font-size: 0.8125rem; color: var(--ink-3); line-height: 1.45; }
+  @media (max-width: 30rem) {
+    .reel { grid-template-columns: 1fr; }
+    .reel-media { aspect-ratio: 4 / 3; }
+    .reel-media img { object-position: 50% 0%; }
+  }
+
+  /* Services */
+  .svc { display: grid; gap: 1rem; list-style: none; margin: 0; padding: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+  .svc > li { position: relative; padding: 1.75rem 1.5rem 1.5rem; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-sm); overflow: hidden;
+    transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out); }
+  .svc > li:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .svc-n { position: absolute; top: 0.6rem; right: 1rem; font-size: 3.5rem; font-weight: 700; letter-spacing: -0.06em; color: var(--accent-tint); line-height: 1;
+    transition: color 0.4s, transform 0.6s var(--ease-out); }
+  .svc > li:hover .svc-n { color: #c9d2f5; transform: translateY(-3px) rotate(-4deg); }
+  .svc h3 { position: relative; font-size: 1.375rem; letter-spacing: -0.025em; max-width: 12ch; }
+  .svc ul { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.5rem; color: var(--ink-2); }
+  .svc ul li { display: flex; gap: 0.6rem; }
+  .svc ul li::before { content: '✦'; color: var(--accent); font-size: 0.7rem; margin-top: 0.35rem; }
+
+  /* Collaborate */
+  .collab { display: grid; gap: 2rem; padding: clamp(2rem, 5vw, 3.5rem); border-radius: calc(var(--radius) + 8px); background: var(--ink); color: #fff; }
+  @media (min-width: 56rem) { .collab { grid-template-columns: 1.3fr 1fr; align-items: end; } }
+  .eyebrow--light { color: #aab6ec; }
+  .collab h2 { font-size: clamp(2.25rem, 5vw, 3.75rem); letter-spacing: -0.045em; margin-top: 0.75rem; max-width: 14ch; }
+  .collab-sub { margin-top: 1rem; color: #c9c9c9; max-width: 32rem; }
+  .partners { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+  .partners li { padding: 0.45rem 0.9rem; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.22); font-size: 0.875rem; font-weight: 500; }
+  .collab-cta { display: flex; flex-direction: column; align-items: stretch; gap: 0.75rem; }
+  .btn--light { background: #fff; color: var(--ink); overflow-wrap: anywhere; text-align: center; }
+  .btn--light:hover { background: #e5e9f7; box-shadow: none; }
+  .btn--outline { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.35); }
+  .btn--outline:hover { background: rgb(255 255 255 / 0.08); box-shadow: inset 0 0 0 1.5px #fff; }
+  .copy { min-height: 2.75rem; border: 0; border-radius: 999px; background: rgb(255 255 255 / 0.08); color: #e0e0e0; font: 500 0.875rem/1 var(--sans); cursor: pointer; transition: background-color 0.2s; }
+  .copy:hover { background: rgb(255 255 255 / 0.16); }
+  .copy.is-copied { background: var(--accent); color: #fff; }
+  .based { margin-top: 0.25rem; text-align: center; font-size: 0.875rem; color: #a8a8a8; }
+  .fine { margin-top: 1.25rem; font-size: 0.8125rem; color: var(--ink-3); max-width: 46rem;
+
+  /* Print / Save as PDF */
+  @media print {
+    @page { margin: 12mm; }
+    :global(.nav), :global(.footer), :global(.skip), .ctas, .collab-cta .copy, .bg { display: none !important; }
+    :global(body) { background: #fff; font-size: 11pt; }
+    :global([data-reveal]) { opacity: 1 !important; transform: none !important; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; animation: none !important; transition: none !important; }
+    .fill { transform: scaleX(var(--v)) !important; }
+    .split-w { flex-grow: var(--w) !important; }
+    .split-m { flex-grow: calc(100 - var(--w)) !important; }
+    .hero { padding-top: 0; grid-template-columns: 1.2fr 0.8fr; }
+    .block { padding-top: 2rem; }
+    .reels { grid-template-columns: 1fr 1fr; }
+    .card, .stats li, .reel, .svc > li, .collab, .eng, .why { box-shadow: 0 0 0 1px var(--line); break-inside: avoid; }
+    .head { break-after: avoid; }
+  }
+</style>

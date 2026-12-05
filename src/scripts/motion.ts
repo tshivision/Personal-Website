@@ -75,18 +75,23 @@ function tilt() {
 }
 
 // Numbers count up when they scroll into view: <span data-count="48">48</span>
+// Add data-decimals="1" for one decimal place. Thousands get separators.
 function counters() {
   document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
     const target = Number(el.dataset.count);
+    const decimals = Number(el.dataset.decimals) || 0;
+    const fmt = (n: number) =>
+      n.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
     const host = el.closest('[data-reveal]') ?? el;
     if (reduced()) return;
-    el.textContent = '0';
+    el.textContent = fmt(0);
     host.addEventListener('reveal', () => {
       const start = performance.now();
       const dur = 1400;
       const step = (t: number) => {
         const p = Math.min(1, (t - start) / dur);
-        el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 4))));
+        const v = target * (1 - Math.pow(1 - p, 4));
+        el.textContent = fmt(p < 1 ? v : target);
         if (p < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
