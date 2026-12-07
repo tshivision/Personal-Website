@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+const PDF_URL = '/downloads/atomic-habits-of-fitness.pdf';
+const chapters = [
+  { title: 'Start so easy you can’t fail', text: 'A 2-minute version of a workout, tied to something you already do every day.' },
+  { title: 'Remove the friction', text: 'Name what’s actually stopping you, then remove it one thing at a time.' },
+  { title: 'The process is the point', text: 'Focus on building the habit, not the outcome. The changes show up later.' },
+  { title: 'A 30-day starter plan', text: 'A one-page plan, four small weekly steps and a tracker you can print or fill in.' },
+];
+const previews = [
+  { src: '/guides/atomic-habits-p4.jpg', alt: 'Chapter 1 page: Start so easy you can’t fail' },
+  { src: '/guides/atomic-habits-p11.jpg', alt: 'Chapter 8 page: what worked for me, with before and after photos' },
+];
+---
+<Base title="Atomic Habits of Fitness" description="A free guide on how I built a workout habit small and slow: start so easy you can’t fail, remove the friction, and focus on the habit, not the outcome." image="/guides/atomic-habits-p1.jpg">
+  <article class="wrap page">
+    <p class="eyebrow">Free guide · Fitness</p>
+    <h1>Atomic Habits of Fitness</h1>
+    <p class="lede">
+      How I built a workout habit small and slow. I’m not a coach. This is just what worked for me, written up
+      so you can try it too.
+    </p>
+
+    <img class="cover" src="/guides/atomic-habits-p1.jpg" alt="Guide cover: Atomic Habits of Fitness, how I built a workout habit small and slow, by Tian Shi" width="720" height="900" />
+
+    <a class="btn btn--block cta" href={PDF_URL} download>
+      Download the free guide (PDF)
+    </a>
+    <p class="hint">17 pages, sized for your phone. No sign-up.</p>
+
+    <h2>What’s inside</h2>
+    <ul class="features">
+      {chapters.map((c) => (
+        <li>
+          <h3>{c.title}</h3>
+          <p>{c.text}</p>
+        </li>
+      ))}
+    </ul>
+
+    <h2>A look inside</h2>
+    <div class="previews">
+      {previews.map((p) => <img src={p.src} alt={p.alt} width="720" height="900" loading="lazy" />)}
+    </div>
+
+    <a class="btn btn--block cta" href={PDF_URL} download>
+      Get the guide
+    </a>
+  </article>
+</Base>
+
+<style>
+  .page { padding-top: 1.5rem; }
+  h1 { font-size: clamp(2.25rem, 10vw, 3rem); margin-top: 0.5rem; }
+  .lede { font-size: 1.125rem; color: var(--ink-2); margin-top: 0.9rem; }
+  .cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 1.75rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+  }
+  .cta { margin-top: 1.75rem; }
+  .hint { font-size: 0.875rem; color: var(--ink-3); margin-top: 0.6rem; text-align: center; }
+  h2 { font-size: 1.5rem; margin-top: 2.75rem; }
+  .features { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.75rem; }
+  .features li {
+    padding: 1.1rem 1.25rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .features h3 { font-size: 1.125rem; }
+  .features p { color: var(--ink-2); margin-top: 0.25rem; font-size: 0.9375rem; }
+  .previews { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1rem; }
+  .previews img { width: 100%; height: auto; border-radius: var(--radius-sm); border: 1px solid var(--line); }
+  @media (min-width: 34rem) { .features { grid-template-columns: 1fr 1fr; } }
+</style>

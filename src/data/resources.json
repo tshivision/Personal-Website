@@ -11,6 +11,17 @@
     "featured": true
   },
   {
+    "id": "atomic-habits",
+    "title": "Atomic Habits of Fitness",
+    "subtitle": "How I built a workout habit small and slow (free guide)",
+    "tag": "Fitness",
+    "status": "live",
+    "type": "page",
+    "slug": "atomic-habits",
+    "thumbnail": "/thumbs/fitness.svg",
+    "featured": false
+  },
+  {
     "id": "odyssey",
     "title": "Odyssey Plan",
     "subtitle": "Design 3 versions of your next 5 years",
