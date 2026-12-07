@@ -1,6 +1,6 @@
 import raw from '../data/resources.json';
 
-export const TAGS = ['Money', 'Life Design', 'Travel'] as const;
+export const TAGS = ['Money', 'Fitness', 'Life Design', 'Travel'] as const;
 export type Tag = (typeof TAGS)[number];
 
 export interface Resource {
