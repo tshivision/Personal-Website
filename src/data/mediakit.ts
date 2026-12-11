@@ -7,11 +7,11 @@ export const KIT = {
   instagram: 'https://www.instagram.com/tianstravel',
   base: 'Bangkok, Thailand',
   languages: ['English', 'Chinese'],
-  niches: ['Travel', 'Money & Investing', 'AI & Tech', 'Life Abroad'],
+  niches: ['Travel', 'Personal Finance', 'AI Tools'],
   summary:
-    'Bangkok-based creator making travel, money and AI fun and useful: where to go, how to pay for it, and the tools that make life abroad easier.',
+    'The smart way to live abroad: travel, money and AI tools that make it cheaper and easier.',
   about:
-    'I’m a product designer and investor living as a digital nomad in Asia. My reels mix great finds with practical know-how: how to pay like a local, what a month in Bangkok really costs, and how I use AI to run my money. My audience spans North America and Asia: curious people who want to see more of the world and be smart about money while they do it.',
+    'I’m a product designer and digital nomad in Bangkok with 5+ years building fintech products. My reels show the smart side of life abroad: how to pay like a local, what a month in Bangkok really costs, which rooftop is free, and how I use AI to run my money. My audience spans North America and Asia: curious professionals who want to see more of the world without overpaying for it.',
   period: 'Nov 11 – Dec 10, 2026',
 
   // Headline stats (Professional Dashboard). `prefix` is shown before the number.
@@ -74,10 +74,10 @@ export const KIT = {
     },
     {
       title: 'Money & Fintech',
-      items: ['Investing and brokerage apps', 'Banking and payments for life abroad', 'Budgeting and personal finance tools'],
+      items: ['Banking, cards and payments for life abroad', 'Budgeting and personal finance apps', 'Money tools, explained by a fintech designer'],
     },
     {
-      title: 'AI & Tech',
+      title: 'AI Tools',
       items: ['AI tool demos and real workflows', 'Apps and gadgets for life on the move', 'Honest reviews from a product designer'],
     },
     {
@@ -88,7 +88,7 @@ export const KIT = {
 
   partners: [
     'Hotels, stays and travel services',
-    'Fintech and investing apps',
+    'Fintech, banking and payment apps',
     'AI and tech tools',
     'Food, lifestyle and wellness brands',
   ],
@@ -115,7 +115,7 @@ export interface Reel {
 
 export const REELS: Reel[] = [
   {
-    kind: 'Travel tips · Money',
+    kind: 'Travel · Pay like a local',
     title: '2 apps to pay like a local in Thailand',
     cover: '/media-kit/thai-bank-apps.webp',
     views: 20638,
@@ -130,7 +130,7 @@ export const REELS: Reel[] = [
     profileVisits: 113,
   },
   {
-    kind: 'Bangkok nightlife · Free finds',
+    kind: 'Travel · Free vs paid',
     title: 'Same building, 2 rooftops: one is free',
     cover: '/media-kit/bangkok-rooftops.webp',
     views: 12499,
@@ -145,7 +145,7 @@ export const REELS: Reel[] = [
     profileVisits: 34,
   },
   {
-    kind: 'Bangkok living · Cost of living',
+    kind: 'Personal finance · Cost of living',
     title: 'Bangkok $827/month condo tour',
     cover: '/media-kit/bangkok-condo.webp',
     views: 6809,
@@ -160,7 +160,7 @@ export const REELS: Reel[] = [
     profileVisits: 168,
   },
   {
-    kind: 'AI tools · Money',
+    kind: 'AI tools · Personal finance',
     title: 'Using Claude to analyse my expenses',
     cover: '/media-kit/claude-expenses.webp',
     views: 5989,
