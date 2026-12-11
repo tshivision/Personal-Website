@@ -106,11 +106,11 @@ const groups = [
     <div class="why" data-reveal>
       <div class="why-text">
         <p class="eyebrow">Why my audience</p>
-        <h2 id="why-title">Travellers from two continents, in one feed.</h2>
+        <h2 id="why-title">Curious, ambitious and always planning the next trip.</h2>
         <p>
-          My viewers are mostly 25 to 44, with the time and budget to travel, eat out and try new things. They come from
-          North America and Asia, and I create in English and Chinese, so one piece of content can speak to both
-          markets at once.
+          My viewers are mostly 25 to 44: working professionals in Toronto, Bangkok, Seoul and Shanghai who love to
+          travel and want to be smart with their money and tech. I create in English and Chinese, so one piece of
+          content can speak to North America and Asia at once.
         </p>
       </div>
       <ul class="why-points" data-stagger="100">
@@ -120,7 +120,7 @@ const groups = [
         </li>
         <li data-reveal>
           <strong>{pct(coreAge)} aged 25–44</strong>
-          <span>Working professionals with the budget to travel, dine out and book experiences.</span>
+          <span>Working professionals with the budget to travel, invest and try new tools.</span>
         </li>
         <li data-reveal>
           <strong>{pct(naShare)} North America · {pct(cnShare)} China</strong>
@@ -433,7 +433,8 @@ const groups = [
   }
 
   /* Services */
-  .svc { display: grid; gap: 1rem; list-style: none; margin: 0; padding: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+  .svc { display: grid; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  @media (min-width: 46rem) { .svc { grid-template-columns: 1fr 1fr; } }
   .svc > li { position: relative; padding: 1.75rem 1.5rem 1.5rem; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-sm); overflow: hidden;
     transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out); }
   .svc > li:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }

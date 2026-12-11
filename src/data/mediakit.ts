@@ -7,22 +7,21 @@ export const KIT = {
   instagram: 'https://www.instagram.com/tianstravel',
   base: 'Bangkok, Thailand',
   languages: ['English', 'Chinese'],
-  niches: ['Travel', 'Lifestyle', 'Food', 'Experiences'],
+  niches: ['Travel', 'Money & Investing', 'AI & Tech', 'Life Abroad'],
   summary:
-    'Bangkok-based international content creator sharing travel, lifestyle, food and unique experiences across Asia and beyond.',
+    'Bangkok-based creator making travel, money and AI fun and useful: where to go, how to pay for it, and the tools that make life abroad easier.',
   about:
-    'I create short-form video that captures places, experiences and stories from an authentic, personal perspective. My audience spans North America and Asia: people who want to discover new places, cultures and experiences.',
-
-  period: 'Nov 4 – Dec 3, 2026',
+    'I’m a product designer and investor living as a digital nomad in Asia. My reels mix great finds with practical know-how: how to pay like a local, what a month in Bangkok really costs, and how I use AI to run my money. My audience spans North America and Asia: curious people who want to see more of the world and be smart about money while they do it.',
+  period: 'Nov 11 – Dec 10, 2026',
 
   // Headline stats (Professional Dashboard). `prefix` is shown before the number.
   reach: [
-    { label: 'Content views', value: 74025, note: 'last 30 days' },
-    { label: 'Unique viewers', value: 30196, note: 'last 30 days' },
-    { label: 'Instagram followers', value: 3209, note: 'and growing' },
+    { label: 'Content views', value: 104640, note: 'last 30 days' },
+    { label: 'Unique viewers', value: 43130, note: 'last 30 days' },
+    { label: 'Instagram followers', value: 3224, note: 'and growing' },
     { label: 'Profile visits', value: 2200, note: 'last 30 days' },
     { label: 'Reel interactions', value: 2900, note: 'last 30 days' },
-    { label: 'Net new followers', value: 84, prefix: '+', note: 'last 30 days' },
+    { label: 'Net new followers', value: 88, prefix: '+', note: 'last 30 days' },
   ],
 
   // Reel engagement totals (Edits export).
@@ -71,28 +70,27 @@ export const KIT = {
   services: [
     {
       title: 'Travel & Hospitality',
-      items: ['Hotel and accommodation features', 'Destination and tourism content', 'Local experiences and attractions'],
+      items: ['Hotels, stays and coliving', 'Restaurants, cafes and local experiences', 'Destinations and travel services'],
     },
     {
-      title: 'Food & Lifestyle',
-      items: ['Restaurant and cafe features', 'Food and beverage content', 'Lifestyle and wellness experiences'],
+      title: 'Money & Fintech',
+      items: ['Investing and brokerage apps', 'Banking and payments for life abroad', 'Budgeting and personal finance tools'],
+    },
+    {
+      title: 'AI & Tech',
+      items: ['AI tool demos and real workflows', 'Apps and gadgets for life on the move', 'Honest reviews from a product designer'],
     },
     {
       title: 'UGC & Brand Content',
-      items: [
-        'Short-form video (Reels / TikTok)',
-        'Product showcases and demos',
-        'Social media photography',
-        'Brand storytelling',
-      ],
+      items: ['Short-form video (Reels / TikTok)', 'Product showcases and demos', 'Brand storytelling'],
     },
   ],
 
   partners: [
-    'Hotels and boutique stays',
-    'Restaurants, cafes and hospitality',
-    'Tourism boards and travel companies',
-    'Lifestyle, wellness and consumer brands',
+    'Hotels, stays and travel services',
+    'Fintech and investing apps',
+    'AI and tech tools',
+    'Food, lifestyle and wellness brands',
   ],
 } as const;
 
@@ -117,7 +115,7 @@ export interface Reel {
 
 export const REELS: Reel[] = [
   {
-    kind: 'Travel tips · Thailand',
+    kind: 'Travel tips · Money',
     title: '2 apps to pay like a local in Thailand',
     cover: '/media-kit/thai-bank-apps.webp',
     views: 20638,
@@ -132,7 +130,22 @@ export const REELS: Reel[] = [
     profileVisits: 113,
   },
   {
-    kind: 'Bangkok living',
+    kind: 'Bangkok nightlife · Free finds',
+    title: 'Same building, 2 rooftops: one is free',
+    cover: '/media-kit/bangkok-rooftops.webp',
+    views: 12499,
+    viewers: 9665,
+    watch: '13s',
+    nonFollowers: 94.5,
+    likes: 174,
+    comments: 8,
+    shares: 219,
+    saves: 472,
+    follows: 11,
+    profileVisits: 34,
+  },
+  {
+    kind: 'Bangkok living · Cost of living',
     title: 'Bangkok $827/month condo tour',
     cover: '/media-kit/bangkok-condo.webp',
     views: 6809,
@@ -147,7 +160,7 @@ export const REELS: Reel[] = [
     profileVisits: 168,
   },
   {
-    kind: 'Money · AI tools',
+    kind: 'AI tools · Money',
     title: 'Using Claude to analyse my expenses',
     cover: '/media-kit/claude-expenses.webp',
     views: 5989,
@@ -160,14 +173,5 @@ export const REELS: Reel[] = [
     saves: 79,
     follows: 31,
     profileVisits: 105,
-  },
-  {
-    kind: 'Food · Bangkok cafe',
-    title: 'Bangkok cafe feature',
-    nonFollowers: 84.4,
-    likes: 83,
-    comments: 5,
-    shares: 62,
-    saves: 144,
   },
 ];
