@@ -58,7 +58,7 @@ const split = (t: string) => t.split(' ');
             );
           }
           case 'prototype':
-            return <section class="wrap-wide block" data-reveal><Prototype url={b.url} title={b.title} colors={s.colors} /></section>;
+            return <section class="wrap-wide block" data-reveal><Prototype url={b.url} title={b.title} colors={s.colors} source={b.source} device={b.device} /></section>;
           case 'intro':
             return (
               <section class="intro wrap block">
@@ -93,7 +93,7 @@ const split = (t: string) => t.split(' ');
                   )}
                 </div>
                 {b.image && (
-                  <figure class="shot" data-reveal style="--d:120ms">
+                  <figure class:list={['shot', { portrait: img(b.image).height > img(b.image).width * 1.4 }]} data-reveal style="--d:120ms">
                     <img {...img(b.image)} alt={b.alt ?? ''} loading="lazy" decoding="async" />
                   </figure>
                 )}
@@ -185,6 +185,8 @@ const split = (t: string) => t.split(' ');
   .callout { margin-top: 1.5rem; padding: 1.25rem 1.4rem; border-radius: var(--radius-sm); background: var(--accent-tint); border-left: 3px solid var(--accent); }
   .callout p:last-child { margin-top: 0.4rem; color: var(--ink) !important; font-weight: 500; }
 
+  .split .shot.portrait { justify-self: center; width: min(100%, 18rem); padding: 6px; border-radius: 22px; background: #111; }
+  .split .shot.portrait img { border-radius: 16px; }
   .shot { margin: 0; overflow: hidden; border-radius: var(--radius-sm); background: #fff; box-shadow: var(--shadow-lg); }
   .shot img { width: 100%; height: auto; transition: transform 1.2s var(--ease-out); }
   .shot:hover img { transform: scale(1.02); }

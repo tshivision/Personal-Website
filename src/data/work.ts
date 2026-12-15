@@ -26,7 +26,8 @@ export type Block =
   | { type: 'image'; image: ImageKey; alt: string; caption?: string; size?: 'wide' | 'narrow' }
   | { type: 'gallery'; images: ImageKey[]; alt: string; variant?: 'phones' | 'grid' }
   | { type: 'stats'; items: { value: number; label: string }[] }
-  | { type: 'prototype'; url: string; title: string };
+  /** A live prototype, loaded on request. Figma embeds by default; `source` names anything else. */
+  | { type: 'prototype'; url: string; title: string; source?: string; device?: 'desktop' | 'phone' };
 
 export interface CaseStudy {
   slug: string;
@@ -296,6 +297,188 @@ export const work: CaseStudy[] = [
           { value: 48, label: 'Screens' },
           { value: 31, label: 'Users' },
           { value: 60, label: 'Cups of coffee' },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'moodpad',
+    client: 'Spotify',
+    industry: 'Self-directed concept · Music streaming',
+    title: 'Moodpad: steer what plays next',
+    summary:
+      'A concept feature for Spotify: a trackpad inside the player that lets you steer your music by tempo and era, as a hands-on alternative to letting the AI DJ choose.',
+    colors: ['#3ddc84', '#0b3d22'],
+    dark: true,
+    meta: [
+      { label: 'Role', value: 'Solo: concept, interaction design, prototyping' },
+      { label: 'Type', value: 'Self-directed concept, not affiliated with Spotify' },
+      { label: 'Platforms', value: 'Spotify mobile and desktop' },
+      { label: 'Built with', value: 'HTML, CSS and JavaScript, with Claude Code' },
+    ],
+    cover: { kind: 'screen', image: 'moodpad/desktop', alt: 'Moodpad open in the Spotify desktop app, with the puck in the new and peak corner and the now playing panel on the right' },
+    blocks: [
+      {
+        type: 'intro',
+        title: 'Changing the mood shouldn’t mean handing over the wheel',
+        body: [
+          'Spotify is great at giving you more of what you already play. It is harder to change direction. If your Liked Songs feel too sleepy, too loud or stuck in one decade, you can skip track by track, go hunting for a new playlist, or turn on the AI DJ and let it decide.',
+          'The DJ is fun, but it’s a black box: you can ask it to switch things up, not tell it how. Moodpad is a feature inside Spotify that keeps the smart matching and hands the steering back to the listener.',
+        ],
+        meta: [
+          { label: 'The idea', value: 'A 2D trackpad in the player. Left to right sets the energy, from chill to peak. Bottom to top sets the era, from 1980 to today. Drag to explore, let go to play.' },
+          { label: 'Lives in', value: 'Now Playing and the player bar' },
+          { label: 'Status', value: 'Working prototype' },
+        ],
+      },
+      { type: 'prototype', url: '/lab/moodpad/', title: 'Moodpad in Spotify desktop', source: 'Live prototype', device: 'desktop' },
+
+      { type: 'heading', kicker: '01 · Problem', text: 'Listeners know what they want, but can’t tell Spotify' },
+      {
+        type: 'text',
+        title: 'Two questions people actually ask',
+        body: [
+          'When you want different music, you rarely think in genres or playlist names. You think “something faster” or “something older”. Those two dials, energy and era, cover a lot of how people describe a mood.',
+          'In Spotify today both are hidden. Tempo lives in data listeners never see, and a track’s era only shows if you go looking for the release date.',
+        ],
+        callout: {
+          title: 'Design question',
+          text: 'How might we let Spotify listeners change the energy and era of what they hear, in one gesture, without leaving the player or giving up control?',
+        },
+      },
+      {
+        type: 'text',
+        title: 'A hands-on alternative to the AI DJ',
+        body: [
+          'Moodpad isn’t a new app. It sits next to tools listeners already use, like the queue, lyrics and Connect, and works on whatever is playing, whether that’s Liked Songs, a playlist or an album.',
+        ],
+        list: {
+          title: 'Principles',
+          items: [
+            'Fit into Spotify: same player, same patterns, one new button.',
+            'One gesture changes the mood. No menus, no typing.',
+            'Preview while dragging, commit on release, so exploring is safe.',
+            'Always show where you are, in words and numbers, and make it easy to go back.',
+          ],
+        },
+      },
+
+      { type: 'heading', kicker: '02 · Concept', text: 'First, I proved the idea on its own' },
+      {
+        type: 'text',
+        title: 'A standalone prototype',
+        body: [
+          'Before designing for Spotify, I built Moodpad as a standalone prototype to test the core interaction: does dragging one puck across energy and era feel natural, and are the results easy to read?',
+          'Building it as real code early meant I could feel the drag, the readout and the crossfade instead of imagining them in static frames.',
+        ],
+        list: {
+          title: 'What this version settled',
+          items: [
+            'Two axes are enough: energy left to right, era bottom to top.',
+            'Named corners (late-night drive, festival right now, vinyl evening, throwback party) make the space feel like a map, not a chart.',
+            'A live readout, like “~2016 · 132 BPM”, tells you exactly where you are.',
+            'Previewing while you drag and only playing on release makes exploring feel safe.',
+          ],
+        },
+      },
+      { type: 'image', image: 'moodpad/concept-desktop', alt: 'Early standalone Moodpad concept with the pad, a now playing card, era range and up next list', caption: 'The standalone concept on desktop. It worked, but it asked people to leave Spotify to use it.', size: 'wide' },
+      {
+        type: 'text',
+        title: 'A first pass at mobile',
+        body: [
+          'Sketching it for a phone surfaced the first real problem: your thumb covers the puck. That moved the readout into a bar above the pad, a decision that carried into the final design.',
+        ],
+        callout: {
+          title: 'The turning point',
+          text: 'As a separate app, Moodpad competed with the player people already use. The better answer was to build it into Spotify, next to the queue and the DJ.',
+        },
+      },
+      { type: 'gallery', images: ['moodpad/concept-mobile-1', 'moodpad/concept-mobile-2', 'moodpad/concept-mobile-3'], alt: 'Early standalone mobile concepts: EDM at peak energy, the 1980s and 1990s range, and an up next sheet', variant: 'phones' },
+
+      { type: 'heading', kicker: '03 · Mobile', text: 'One button on the Now Playing screen' },
+      {
+        type: 'text',
+        title: 'Finding it',
+        body: [
+          'Moodpad gets a labelled button in the row under the player controls, beside Share and Queue. The first time, a short tip explains it in one line. I kept the rest of Now Playing untouched, so nothing familiar moves.',
+        ],
+        image: 'moodpad/mobile-1',
+        alt: 'Spotify Now Playing screen with a new Moodpad button and a tip that says steer what plays next',
+        flip: true,
+      },
+      {
+        type: 'text',
+        title: 'Steering in a sheet',
+        body: [
+          'Tapping it opens a sheet over Now Playing, so the music never stops and one swipe down returns you to the player. Your thumb covers the puck, so the readout sits in a bar above the pad and updates as you drag. A light haptic tick marks each new mood.',
+          'Genre chips and an era range narrow things down. Pick the ’80s and ’90s and the pad shades off everything after 2000, so the whole pad now covers just those two decades.',
+        ],
+        list: {
+          items: [
+            'Corners are named: late-night drive, festival right now, vinyl evening and throwback party.',
+            'The mini player at the bottom shows what’s crossfading in and what’s next.',
+          ],
+        },
+      },
+      { type: 'gallery', images: ['moodpad/mobile-2', 'moodpad/mobile-3', 'moodpad/mobile-4'], alt: 'Moodpad sheet set to EDM at peak energy, the same sheet narrowed to the 1980s and 1990s, and Now Playing afterwards with a steering chip', variant: 'phones' },
+      {
+        type: 'text',
+        title: 'After you close it',
+        body: [
+          'Back on Now Playing, a small chip shows that Moodpad is steering, for example “Chill · Throwbacks ~1985 · 80 BPM”. Tapping it reopens the pad, so you always know why the music changed and how to change it again.',
+        ],
+      },
+      { type: 'prototype', url: '/lab/moodpad/mobile.html', title: 'Moodpad in Spotify mobile', source: 'Live prototype', device: 'phone' },
+
+      { type: 'heading', kicker: '04 · Desktop', text: 'A view of its own on desktop' },
+      {
+        type: 'text',
+        title: 'More room, same model',
+        body: [
+          'On desktop Moodpad opens in the main view from a new icon in the player bar, and it’s pinned in Your Library while it’s steering. The Now Playing panel on the right shows the track, energy and era meters, and the updated queue.',
+          'With a mouse nothing covers the puck, so the exact readout, like “~2016 · 132 BPM”, floats right above it.',
+        ],
+        image: 'moodpad/desktop',
+        alt: 'Moodpad in the Spotify desktop main view with a readout above the puck',
+      },
+      {
+        type: 'text',
+        title: 'Details that make it feel safe',
+        list: {
+          items: [
+            'Drag to preview, release to play. The queue updates live, but the track only crossfades in when you let go.',
+            '“Back to playlist order” undoes everything in one click.',
+            'The puck is a keyboard slider: arrow keys move it and screen readers announce the mood, year and BPM.',
+          ],
+        },
+        image: 'moodpad/desktop-era',
+        alt: 'Hip-hop selected with the era range set to the 1980s and 1990s, and the newer part of the pad shaded out',
+        flip: true,
+      },
+
+      { type: 'heading', kicker: '05 · Next', text: 'Where I’d take it next' },
+      {
+        type: 'text',
+        title: 'Open questions',
+        body: [
+          'This is a concept prototype with a sample library, not a shipped feature. The next step would be putting it in front of Spotify listeners to see whether energy and era are the right two axes, and how it sits next to the DJ.',
+        ],
+        list: {
+          items: [
+            'Test with listeners: do people reach for the pad, and do the corner names match how they talk about music?',
+            'Use real tempo and release data from the listener’s library.',
+            'Let people save a spot on the pad and come back to it.',
+            'Explore handing off between Moodpad and the DJ, so you can steer and let it talk.',
+          ],
+        },
+      },
+      {
+        type: 'stats',
+        items: [
+          { value: 2, label: 'Axes' },
+          { value: 4, label: 'Named moods' },
+          { value: 7, label: 'Genre filters' },
+          { value: 46, label: 'Years of music' },
         ],
       },
     ],

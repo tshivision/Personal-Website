@@ -154,6 +154,56 @@
     "width": 1402,
     "height": 815
   },
+  "moodpad/concept-desktop": {
+    "src": "/work/moodpad/concept-desktop.webp",
+    "width": 1600,
+    "height": 1025
+  },
+  "moodpad/concept-mobile-1": {
+    "src": "/work/moodpad/concept-mobile-1.webp",
+    "width": 1170,
+    "height": 2532
+  },
+  "moodpad/concept-mobile-2": {
+    "src": "/work/moodpad/concept-mobile-2.webp",
+    "width": 1170,
+    "height": 2532
+  },
+  "moodpad/concept-mobile-3": {
+    "src": "/work/moodpad/concept-mobile-3.webp",
+    "width": 1170,
+    "height": 2532
+  },
+  "moodpad/desktop-era": {
+    "src": "/work/moodpad/desktop-era.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "moodpad/desktop": {
+    "src": "/work/moodpad/desktop.webp",
+    "width": 1600,
+    "height": 1000
+  },
+  "moodpad/mobile-1": {
+    "src": "/work/moodpad/mobile-1.webp",
+    "width": 1170,
+    "height": 2532
+  },
+  "moodpad/mobile-2": {
+    "src": "/work/moodpad/mobile-2.webp",
+    "width": 1170,
+    "height": 2532
+  },
+  "moodpad/mobile-3": {
+    "src": "/work/moodpad/mobile-3.webp",
+    "width": 1170,
+    "height": 2532
+  },
+  "moodpad/mobile-4": {
+    "src": "/work/moodpad/mobile-4.webp",
+    "width": 1170,
+    "height": 2532
+  },
   "pershingx/body-1": {
     "slices": [
       {

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<meta name="robots" content="noindex">
+<title>Moodpad in Spotify · Mobile concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#121212; --elev:#1f1f1f; --elev-2:#2a2a2a; --line:rgba(255,255,255,.08);
+    --green:#1ed760; --green-dim:rgba(30,215,96,.16); --amber:#ffb454; --blue:#7ec8ff;
+    --text:#fff; --muted:#b3b3b3; --faint:#7a7a7a;
+    --art:linear-gradient(135deg,#4a6cf7,#1b1f4a);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg); color:var(--text); font-family:'Figtree',system-ui,sans-serif;
+    -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; overflow:hidden}
+  button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
+  button:focus-visible,.puck:focus-visible{outline:2px solid var(--green); outline-offset:2px}
+  svg{display:block}
+
+  /* ---------- Now Playing (the existing Spotify screen) ---------- */
+  .np{position:relative; isolation:isolate; height:100%; max-width:480px; margin:0 auto; display:flex; flex-direction:column;
+    padding:calc(env(safe-area-inset-top) + 12px) 24px calc(env(safe-area-inset-bottom) + 18px); overflow:hidden}
+  .np::before{content:''; position:absolute; inset:0; z-index:-2; background:var(--art); transition:background .8s}
+  .np::after{content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(to bottom, rgba(18,18,18,.25), #121212 62%)}
+  .top{display:flex; align-items:center; justify-content:space-between}
+  .top .ctx{text-align:center; line-height:1.25}
+  .top .ctx small{display:block; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.75)}
+  .top .ctx b{font-size:13px; font-weight:700}
+  .ib{width:40px; height:40px; display:grid; place-items:center; color:#fff}
+  .ib svg{width:22px; height:22px}
+
+  .cover{margin-top:24px; aspect-ratio:1; width:100%; border-radius:8px; background:var(--art);
+    box-shadow:0 20px 50px rgba(0,0,0,.5); position:relative; overflow:hidden; transition:background .8s}
+  .cover span{position:absolute; left:16px; bottom:14px; right:16px; font-weight:800; font-size:26px; line-height:1;
+    letter-spacing:-.02em; color:rgba(255,255,255,.85)}
+  .cover.swap{animation:swap .7s ease}
+  @keyframes swap{0%{opacity:.2; transform:scale(.97)}100%{opacity:1; transform:none}}
+
+  .meta-row{display:flex; align-items:center; gap:12px; margin-top:auto; padding-top:20px}
+  .meta-row .t{flex:1; min-width:0}
+  .meta-row h1{font-size:22px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .meta-row p{color:var(--muted); font-size:15px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+  /* new: steering status, only after Moodpad has been used */
+  .steer{display:none; align-items:center; gap:8px; margin-top:12px; padding:7px 12px 7px 10px; align-self:flex-start;
+    border-radius:999px; background:rgba(0,0,0,.35); border:1px solid rgba(30,215,96,.45); font-size:13px; font-weight:600}
+  .steer.on{display:inline-flex}
+  .steer i{width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green)}
+  .steer em{font-style:normal; color:var(--muted); font-weight:500}
+
+  .prog{margin-top:14px}
+  .bar{height:4px; border-radius:2px; background:rgba(255,255,255,.25); overflow:hidden}
+  .bar i{display:block; height:100%; width:34%; background:#fff; border-radius:2px}
+  .times{display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-top:6px}
+  .ctrl{display:flex; align-items:center; justify-content:space-between; margin-top:6px}
+  .ctrl .ib svg{width:26px; height:26px}
+  .ctrl .sm svg{width:22px; height:22px; color:var(--muted)}
+  .play{width:62px; height:62px; border-radius:50%; background:#fff; color:#000; display:grid; place-items:center}
+  .play svg{width:26px; height:26px}
+
+  .tools{display:flex; align-items:center; justify-content:space-between; margin-top:12px}
+  .tools .r{display:flex; align-items:center; gap:6px}
+  .tools .ib svg{width:20px; height:20px; color:var(--muted)}
+  .mp-btn{position:relative; display:flex; align-items:center; gap:6px; height:34px; padding:0 12px 0 10px; border-radius:999px;
+    border:1px solid rgba(255,255,255,.35); font-size:13px; font-weight:700}
+  .mp-btn svg{width:18px; height:18px}
+  .mp-btn.on{border-color:var(--green); color:var(--green)}
+  .mp-btn .new{position:absolute; top:-7px; right:-8px; background:var(--green); color:#000; font-size:9px; font-weight:800;
+    letter-spacing:.06em; padding:2px 5px; border-radius:6px}
+
+  .coach{position:absolute; right:20px; bottom:calc(env(safe-area-inset-bottom) + 68px); max-width:236px; padding:12px 14px;
+    background:#fff; color:#000; border-radius:10px; font-size:13px; line-height:1.35; box-shadow:0 12px 30px rgba(0,0,0,.45)}
+  .coach b{display:block; font-size:14px; margin-bottom:2px}
+  .coach::after{content:''; position:absolute; right:112px; bottom:-6px; width:12px; height:12px; background:#fff; transform:rotate(45deg)}
+  .coach.hide{display:none}
+
+  /* ---------- Moodpad sheet (the new feature) ---------- */
+  .scrim{position:fixed; inset:0; background:rgba(0,0,0,.55); opacity:0; pointer-events:none; transition:opacity .3s; z-index:20}
+  .sheet{position:fixed; left:50%; bottom:0; width:100%; max-width:480px; height:calc(100% - env(safe-area-inset-top) - 36px);
+    transform:translate(-50%,100%); transition:transform .38s cubic-bezier(.2,.8,.2,1); z-index:21;
+    background:#181818; border-radius:16px 16px 0 0; display:flex; flex-direction:column;
+    padding:8px 16px calc(env(safe-area-inset-bottom) + 12px); visibility:hidden}
+  body.open .scrim{opacity:1; pointer-events:auto}
+  body.open .sheet{transform:translate(-50%,0); visibility:visible}
+  .grab{width:36px; height:4px; border-radius:2px; background:#4d4d4d; margin:0 auto 10px; flex:none}
+  .sh-head{display:flex; align-items:center; justify-content:space-between; gap:12px}
+  .sh-head h2{font-size:20px; font-weight:800; letter-spacing:-.01em; display:flex; align-items:center; gap:8px}
+  .sh-head h2 svg{width:20px; height:20px; color:var(--green)}
+  .sh-head p{font-size:12px; color:var(--muted); margin-top:1px}
+  .done{height:32px; padding:0 14px; border-radius:999px; background:#fff; color:#000; font-weight:700; font-size:13px}
+
+  .genres{display:flex; gap:8px; overflow-x:auto; margin:12px -16px 0; padding:0 16px; scrollbar-width:none; flex:none}
+  .genres::-webkit-scrollbar{display:none}
+  .chip{flex:none; font-size:13px; font-weight:500; background:var(--elev-2); border-radius:999px; padding:0 14px; min-height:32px}
+  .chip.on{background:var(--green); color:#000; font-weight:700}
+
+  .hud{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; padding:9px 12px;
+    border-radius:8px; background:var(--elev); border:1px solid var(--line)}
+  .hud .v{font-weight:700; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .hud .n{font-weight:600; font-size:12px; color:var(--green); white-space:nowrap; font-variant-numeric:tabular-nums}
+  .hud.live{border-color:rgba(30,215,96,.5)}
+
+  .pad{position:relative; margin-top:10px; flex:1; min-height:200px; border-radius:12px; overflow:hidden; touch-action:none;
+    border:1px solid rgba(255,255,255,.12); cursor:crosshair;
+    background:
+      radial-gradient(circle at var(--px,50%) var(--py,50%), rgba(30,215,96,.16), transparent 45%),
+      linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(30,215,96,.05), rgba(255,180,84,.06)), #141414;
+    background-size:auto, 25% 25%, 25% 25%, auto, auto}
+  .edge{position:absolute; font-size:10px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; pointer-events:none}
+  .edge small{font-weight:500; letter-spacing:0; text-transform:none; color:var(--faint); margin-left:4px}
+  .e-new{top:9px; left:50%; transform:translateX(-50%); color:var(--green)}
+  .e-old{bottom:9px; left:50%; transform:translateX(-50%); color:var(--amber)}
+  .e-chill{left:-13px; top:50%; transform:translateY(-50%) rotate(-90deg); color:var(--blue)}
+  .e-peak{right:-11px; top:50%; transform:translateY(-50%) rotate(90deg); color:var(--green)}
+  .zone{position:absolute; font-size:11px; font-style:italic; color:var(--faint); pointer-events:none; transition:color .2s}
+  .zone.hot{color:var(--green); font-style:normal; font-weight:700}
+  .z0{top:28px; left:12px} .z1{top:28px; right:12px} .z2{bottom:28px; left:12px} .z3{bottom:28px; right:12px}
+  .cx,.cy{position:absolute; background:rgba(30,215,96,.22); pointer-events:none}
+  .cx{height:1px; left:0; right:0} .cy{width:1px; top:0; bottom:0}
+  .clamp{position:absolute; left:0; right:0; background:rgba(0,0,0,.6); pointer-events:none; transition:height .25s}
+  .clamp.t{top:0} .clamp.b{bottom:0}
+  .puck{position:absolute; width:48px; height:48px; border-radius:50%; background:var(--green); z-index:3;
+    box-shadow:0 0 0 8px var(--green-dim), 0 0 34px rgba(30,215,96,.5); transform:translate(-50%,-50%); transition:width .15s,height .15s}
+  .puck::after{content:''; position:absolute; inset:17px; border-radius:50%; background:#04210f; opacity:.6}
+  .pad.drag .puck{width:56px; height:56px}
+  .trail{position:absolute; width:8px; height:8px; border-radius:50%; background:var(--green); transform:translate(-50%,-50%);
+    pointer-events:none; animation:fade .9s forwards}
+  @keyframes fade{to{opacity:0; scale:.2}}
+
+  .eras-head{display:flex; justify-content:space-between; margin-top:12px; font-size:11px; color:var(--faint)}
+  .eras-head b{font-weight:700; letter-spacing:.12em; text-transform:uppercase}
+  .era-row{display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-top:7px}
+  .era{min-height:34px; border-radius:8px; font-size:13px; font-weight:600; color:var(--muted); background:var(--elev-2)}
+  .era.in{background:var(--green-dim); color:var(--green); box-shadow:inset 0 0 0 1px rgba(30,215,96,.45)}
+
+  .mini{display:flex; align-items:center; gap:10px; margin-top:12px; padding:8px; border-radius:8px; background:var(--elev)}
+  .mini .a{width:40px; height:40px; border-radius:4px; background:var(--art); flex:none; transition:background .6s}
+  .mini .t{flex:1; min-width:0}
+  .mini b{display:block; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .mini small{display:block; font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .mini small.x{color:var(--green)}
+  .mini .nx{font-size:11px; color:var(--faint); text-align:right; max-width:42%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+</style>
+</head>
+<body>
+<main class="np" id="np">
+  <header class="top">
+    <button class="ib" aria-label="Minimise player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="ctx"><small>Playing from playlist</small><b>Liked Songs</b></div>
+    <button class="ib" aria-label="More options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+  </header>
+
+  <div class="cover" id="cover"><span id="coverTxt"></span></div>
+
+  <div class="meta-row">
+    <div class="t"><h1 id="tName">—</h1><p id="tArtist">—</p></div>
+    <button class="ib" aria-label="Saved to Liked Songs"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1ed760"/><path d="M7.5 12.3l3 3 6-6.3" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+
+  <button class="steer" id="steer" aria-label="Open Moodpad"><i></i><span id="steerTxt">Moodpad</span><em id="steerNum"></em></button>
+
+  <div class="prog"><div class="bar"><i></i></div><div class="times"><span>1:12</span><span>-2:19</span></div></div>
+
+  <div class="ctrl">
+    <button class="ib sm" aria-label="Shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+    <button class="ib" aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM9.5 12L19 5v14z"/></svg></button>
+    <button class="play" id="playBtn" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" id="playIcon"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+    <button class="ib" aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM14.5 12L5 19V5z"/></svg></button>
+    <button class="ib sm" aria-label="Repeat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3"/></svg></button>
+  </div>
+
+  <div class="tools">
+    <button class="ib" aria-label="Connect to a device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="14" r="3"/><circle cx="12" cy="7" r=".8" fill="currentColor"/></svg></button>
+    <div class="r">
+      <button class="mp-btn" id="mpBtn" aria-label="Open Moodpad" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 3v18M3 12h18" opacity=".45"/><circle cx="16" cy="8" r="2.6" fill="currentColor" stroke="none"/></svg>
+        Moodpad<span class="new" id="newTag">NEW</span>
+      </button>
+      <button class="ib" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 002 2h10a2 2 0 002-2v-5"/></svg></button>
+      <button class="ib" aria-label="Queue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h10M17 14v6l4-3z"/></svg></button>
+    </div>
+  </div>
+
+  <div class="coach" id="coach" role="note"><b>New: Moodpad</b>Steer what plays next. Drag for faster or slower, older or newer.</div>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="mpTitle">
+  <div class="grab"></div>
+  <div class="sh-head">
+    <div>
+      <h2 id="mpTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="16" cy="8" r="2.6" fill="currentColor" stroke="none"/></svg>Moodpad</h2>
+      <p>Steering your Liked Songs</p>
+    </div>
+    <button class="done" id="done">Done</button>
+  </div>
+
+  <div class="genres" id="genres" role="group" aria-label="Genre"></div>
+
+  <div class="hud" id="hud" aria-live="polite"><span class="v" id="vibe"></span><span class="n" id="num"></span></div>
+
+  <div class="pad" id="pad">
+    <div class="clamp t" id="clT"></div><div class="clamp b" id="clB"></div>
+    <span class="edge e-new">New<small id="hiL">2026</small></span>
+    <span class="edge e-old">Old<small id="loL">1980</small></span>
+    <span class="edge e-chill">Chill</span><span class="edge e-peak">Peak</span>
+    <span class="zone z0">late-night drive</span><span class="zone z1">festival, right now</span>
+    <span class="zone z2">vinyl evening</span><span class="zone z3">throwback party</span>
+    <div class="cx" id="cx"></div><div class="cy" id="cy"></div>
+    <div class="puck" id="puck" role="slider" tabindex="0" aria-label="Mood: left and right for energy, up and down for era"></div>
+  </div>
+
+  <div class="eras-head"><b>Era range</b><span id="eraHint">All years</span></div>
+  <div class="era-row" id="eras"></div>
+
+  <div class="mini">
+    <div class="a" id="miniArt"></div>
+    <div class="t"><b id="miniName">—</b><small id="miniMeta">—</small></div>
+    <div class="nx" id="miniNext"></div>
+  </div>
+</section>
+
+<script src="engine.js"></script>
+<script>
+const M = Moodpad, S = M.state, $ = id => document.getElementById(id);
+const pad = $("pad"), puck = $("puck");
+let current = M.T.find(t => t.n === "Golden Hour Flow"), booting = true, xf;
+
+M.GENRES.forEach(g => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.textContent = g; b.onclick = () => { S.genre = g; paint(); commit(); };
+  $("genres").appendChild(b);
+});
+M.DECADES.forEach(d => {
+  const b = document.createElement("button");
+  b.className = "era"; b.dataset.d = d; b.textContent = "’" + String(d).slice(2) + "s"; b.setAttribute("aria-label", d + "s");
+  b.onclick = () => { M.pickEra(d); paint(); commit(); };
+  $("eras").appendChild(b);
+});
+
+function showTrack(t) {
+  $("tName").textContent = t.n; $("tArtist").textContent = t.a;
+  $("cover").style.background = M.art(t); $("coverTxt").textContent = t.n;
+  $("np").style.setProperty("--art", M.art(t));
+  $("miniArt").style.background = M.art(t); $("miniName").textContent = t.n;
+  $("cover").classList.remove("swap"); void $("cover").offsetWidth; $("cover").classList.add("swap");
+}
+
+function paint(live) {
+  document.querySelectorAll(".chip").forEach(c => { const on = c.textContent === S.genre; c.classList.toggle("on", on); c.setAttribute("aria-pressed", on); });
+  document.querySelectorAll(".era").forEach(e => { const v = +e.dataset.d; e.classList.toggle("in", v >= S.eraLo && v <= S.eraHi); });
+  const cl = M.clamps(); $("clT").style.height = cl.top + "%"; $("clB").style.height = cl.bot + "%";
+  $("hiL").textContent = S.eraHi; $("loL").textContent = S.eraLo;
+  $("eraHint").textContent = S.eraPick.length ? S.eraLo + "–" + S.eraHi + " · tap again to reset" : "All years";
+  pad.style.setProperty("--px", S.x * 100 + "%"); pad.style.setProperty("--py", S.y * 100 + "%");
+  puck.style.left = S.x * 100 + "%"; puck.style.top = S.y * 100 + "%";
+  $("cx").style.top = S.y * 100 + "%"; $("cy").style.left = S.x * 100 + "%";
+  const v = M.vibe() + (S.genre === "All" ? "" : " · " + S.genre), n = "~" + M.yearOf() + " · " + M.tempoOf() + " BPM";
+  $("vibe").textContent = v; $("num").textContent = n; $("hud").classList.toggle("live", !!live);
+  puck.setAttribute("aria-valuetext", v + ", about " + M.yearOf() + ", " + M.tempoOf() + " BPM");
+  const z = M.zone();
+  document.querySelectorAll(".zone").forEach(el => el.classList.toggle("hot", el.textContent === z));
+  // A light haptic tick when the thumb crosses into a new mood (where supported)
+  if (live && z !== paint.z && navigator.vibrate) navigator.vibrate(8);
+  paint.z = z;
+  const list = M.ranked();
+  $("miniNext").textContent = list[1] ? "Next: " + list[1].n : "";
+}
+
+function commit() {
+  const list = M.ranked(), next = list[0];
+  $("steer").classList.add("on"); $("mpBtn").classList.add("on"); $("coach").classList.add("hide"); $("newTag")?.remove();
+  $("steerTxt").textContent = M.vibe(); $("steerNum").textContent = "~" + M.yearOf() + " · " + M.tempoOf() + " BPM";
+  if (!next) { $("miniMeta").textContent = "Nothing in this range. Widen the era or genre."; return; }
+  const meta = next.a + " · " + next.y + " · " + next.b + " BPM";
+  if (next !== current) {
+    current = next; showTrack(next);
+    if (!booting) {
+      $("miniMeta").textContent = "Crossfading in…"; $("miniMeta").classList.add("x");
+      clearTimeout(xf); xf = setTimeout(() => { $("miniMeta").textContent = meta; $("miniMeta").classList.remove("x"); }, 1100);
+      return;
+    }
+  }
+  $("miniMeta").textContent = meta;
+}
+
+M.bindPad(pad, puck, { onMove: live => paint(live), onRelease: () => { paint(false); commit(); } });
+
+function open() {
+  document.body.classList.add("open"); $("coach").classList.add("hide"); $("newTag")?.remove();
+  setTimeout(() => puck.focus({ preventScroll: true }), 380);
+}
+function close() { if (!document.body.classList.contains("open")) return; document.body.classList.remove("open"); $("mpBtn").focus({ preventScroll: true }); }
+$("mpBtn").onclick = open; $("steer").onclick = open; $("done").onclick = close; $("scrim").onclick = close;
+document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+$("playBtn").onclick = () => {
+  const p = $("playBtn").getAttribute("aria-label") === "Pause";
+  $("playBtn").setAttribute("aria-label", p ? "Play" : "Pause");
+  $("playIcon").innerHTML = p ? '<path d="M8 5.5v13l11-6.5z"/>' : '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>';
+};
+
+// Deep links: #open=1 opens the sheet; x, y, g or era start in a steered state.
+const h = M.fromHash();
+showTrack(current); paint(false);
+$("miniMeta").textContent = current.a + " · " + current.y + " · " + current.b + " BPM";
+if (h.has("x") || h.has("g") || h.has("era")) commit();
+if (h.get("open") === "1") { document.body.classList.add("open"); $("coach").classList.add("hide"); $("newTag")?.remove(); }
+booting = false;
+</script>
+</body>
+</html>
