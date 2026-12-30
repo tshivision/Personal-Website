@@ -6,7 +6,7 @@ import { SITE } from '../site.config';
 const tiktok = SITE.socials.find((s) => s.icon === 'tiktok')?.url;
 const naShare = KIT.countries.filter((c) => c.code === 'CA' || c.code === 'US').reduce((s, c) => s + c.pct, 0);
 const cnShare = KIT.countries.find((c) => c.code === 'CN')?.pct ?? 0;
-const nfs = REELS.map((r) => r.nonFollowers);
+const nfs = REELS.flatMap((r) => r.nonFollowers ?? []);
 const nfLow = Math.min(...nfs);
 const nfHigh = Math.max(...nfs);
 const topViews = Math.max(...REELS.map((r) => r.views ?? 0));
@@ -182,6 +182,7 @@ const groups = [
       {REELS.map((r) => {
         const Tag = r.url ? 'a' : 'div';
         const meta = [
+          r.reached && `${r.reached.toLocaleString('en-US')} reached`,
           r.viewers && `${r.viewers.toLocaleString('en-US')} viewers`,
           r.watch && `${r.watch} avg. watch`,
           r.follows && `+${r.follows} follows`,
@@ -201,10 +202,12 @@ const groups = [
                 {r.views != null && (
                   <span class="reel-views"><strong data-count={r.views}>{r.views.toLocaleString('en-US')}</strong> views</span>
                 )}
-                <span class="nf" style={`--v:${r.nonFollowers / 100}`}>
-                  <span class="nf-row"><span>Non-followers</span><strong>{pct(r.nonFollowers)}</strong></span>
-                  <span class="track" aria-hidden="true"><span class="fill"></span></span>
-                </span>
+                {r.nonFollowers != null && (
+                  <span class="nf" style={`--v:${r.nonFollowers / 100}`}>
+                    <span class="nf-row"><span>Non-followers</span><strong>{pct(r.nonFollowers)}</strong></span>
+                    <span class="track" aria-hidden="true"><span class="fill"></span></span>
+                  </span>
+                )}
                 <span class="reel-stats">
                   {statLabels.map((k) => (
                     <span><strong>{r[k].toLocaleString('en-US')}</strong>{k}</span>

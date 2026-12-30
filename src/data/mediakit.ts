@@ -24,15 +24,15 @@ export const KIT = {
     { label: 'Net new followers', value: 88, prefix: '+', note: 'last 30 days' },
   ],
 
-  // Reel engagement totals (Edits export).
+  // Reel engagement totals for reels posted in this period (Buffer).
   engagement: {
-    period: 'Nov 4 – Dec 4, 2026',
-    reels: 14,
+    period: 'Nov 30 – Dec 29, 2026',
+    reels: 15,
     items: [
-      { label: 'Saves', value: '1.2K' },
-      { label: 'Likes', value: '1.1K' },
-      { label: 'Shares', value: '801' },
-      { label: 'Comments', value: '108' },
+      { label: 'Saves', value: '1.9K' },
+      { label: 'Likes', value: '1.2K' },
+      { label: 'Shares', value: '932' },
+      { label: 'Comments', value: '73' },
     ],
   },
 
@@ -101,9 +101,10 @@ export interface Reel {
   url?: string; // link to the reel
   cover?: string;
   views?: number;
-  viewers?: number;
+  viewers?: number; // Instagram Insights "viewers"
+  reached?: number; // accounts reached (Buffer); counted differently from viewers
   watch?: string; // average watch time, e.g. '18s'
-  nonFollowers: number; // % of viewers who don't follow
+  nonFollowers?: number; // % of viewers who don't follow
   likes: number;
   comments: number;
   shares: number;
@@ -118,29 +119,41 @@ export const REELS: Reel[] = [
     kind: 'Travel · Pay like a local',
     title: '2 apps to pay like a local in Thailand',
     cover: '/media-kit/thai-bank-apps.webp',
-    views: 20638,
-    viewers: 15640,
-    watch: '18s',
+    views: 22843,
+    reached: 18770,
+    watch: '19s',
     nonFollowers: 91.1,
-    likes: 330,
-    comments: 40,
-    shares: 565,
-    saves: 776,
+    likes: 358,
+    comments: 49,
+    shares: 631,
+    saves: 887,
     follows: 50,
     profileVisits: 113,
+  },
+  {
+    kind: 'Travel · Hidden gems',
+    title: 'Secret cafe in a 100-year-old garden',
+    cover: '/media-kit/garden-cafe.webp',
+    views: 21299,
+    reached: 17081,
+    watch: '14s',
+    likes: 518,
+    comments: 16,
+    shares: 388,
+    saves: 1017,
   },
   {
     kind: 'Travel · Free vs paid',
     title: 'Same building, 2 rooftops: one is free',
     cover: '/media-kit/bangkok-rooftops.webp',
-    views: 12499,
-    viewers: 9665,
+    views: 20691,
+    reached: 16102,
     watch: '13s',
     nonFollowers: 94.5,
-    likes: 174,
-    comments: 8,
-    shares: 219,
-    saves: 472,
+    likes: 250,
+    comments: 12,
+    shares: 414,
+    saves: 682,
     follows: 11,
     profileVisits: 34,
   },
@@ -148,14 +161,14 @@ export const REELS: Reel[] = [
     kind: 'Personal finance · Cost of living',
     title: 'Bangkok $827/month condo tour',
     cover: '/media-kit/bangkok-condo.webp',
-    views: 6809,
-    viewers: 4304,
+    views: 7071,
+    reached: 4443,
     watch: '25s',
     nonFollowers: 71.1,
-    likes: 167,
-    comments: 31,
-    shares: 40,
-    saves: 43,
+    likes: 169,
+    comments: 33,
+    shares: 41,
+    saves: 45,
     follows: 10,
     profileVisits: 168,
   },
